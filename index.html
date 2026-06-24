@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروپوزال فنی، اجرایی و مالی | سامانه جامع ارزیابی مکالمات پشتیبانی</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts - Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#badffd',
+              300: '#7cc3fb',
+              400: '#38a4f8',
+              500: '#0e86d4',
+              600: '#0267b5',
+              700: '#035293',
+              800: '#07467a',
+              900: '#0c3c66',
+              950: '#0b1e36',
+            }
+          },
+          boxShadow: {
+            'glow-sky': '0 0 20px rgba(56, 164, 248, 0.15)',
+            'glow-amber': '0 0 25px rgba(245, 158, 11, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Prevent default text styling issues in RTL */
+    body {
+      font-feature-settings: "ss01", "ss02";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Print styles to ensure it exports as a beautiful PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .print-glow-bg {
+        display: none !important;
+      }
+      .print-badge {
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        background: #f1f5f9 !important;
+      }
+      .print-text-dark {
+        color: #0f172a !important;
+      }
+      .print-border {
+        border-color: #cbd5e1 !important;
+      }
+    }
+
+    /* Keyframes for animations */
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(1.08); }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 12s ease-in-out infinite;
+    }
+
+    @keyframes float-slower {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: float-slower 8s ease-in-out infinite;
+    }
+
+    /* Waveform Animation */
+    @keyframes wave-grow {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: bottom;
+      animation: wave-grow 1.4s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(2) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.5s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.6s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(8) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body class="bg-[#0b1329] text-slate-100 font-sans min-h-screen relative overflow-x-hidden selection:bg-sky-500 selection:text-white">
+
+  <!-- Background Glowing Blobs (Visual Aesthetics) -->
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-950/40 blur-[120px] -z-10 animate-pulse-slow print-glow-bg"></div>
+  <div class="absolute top-1/3 right-1/4 w-[600px] h-[600px] rounded-full bg-indigo-950/30 blur-[130px] -z-10 animate-pulse-slow print-glow-bg" style="animation-delay: 3s;"></div>
+  <div class="absolute bottom-1/4 left-1/3 w-[450px] h-[450px] rounded-full bg-cyan-950/20 blur-[100px] -z-10 animate-pulse-slow print-glow-bg" style="animation-delay: 6s;"></div>
+
+  <!-- Ambient Grid Overlay -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b08_1px,transparent_1px),linear-gradient(to_bottom,#1e293b08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] -z-10 print-glow-bg"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="no-print sticky top-4 z-50 max-w-6xl mx-auto px-4">
+    <nav class="bg-[#0b1329]/80 backdrop-blur-xl border border-slate-800/80 rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl shadow-black/30">
+      <div class="flex items-center gap-3">
+        <!-- Multimodal Brand Icon -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <i class="fa-solid fa-brain-circuit text-white text-lg"></i>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-wide bg-gradient-to-l from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">نظارت چندوجهی AI</span>
+          <span class="text-xs block text-slate-400">سامانه پایش صوتی و متنی</span>
+        </div>
+      </div>
+      
+      <!-- Desktop Navigation Menu -->
+      <div class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#summary" class="hover:text-sky-400 transition-colors">چکیده طرح</a>
+        <a href="#architecture" class="hover:text-sky-400 transition-colors">معماری فنی</a>
+        <a href="#timeline" class="hover:text-sky-400 transition-colors">فازهای اجرایی</a>
+        <a href="#pricing" class="hover:text-sky-400 transition-colors">برآورد مالی</a>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          نسخه نهایی پروپوزال
+        </span>
+        <button onclick="window.print()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium px-4 py-2 rounded-xl transition-all border border-slate-700/80 active:scale-95 shadow-md">
+          <i class="fa-solid fa-print"></i>
+          <span>خروجی PDF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-6 pb-12 md:py-20 flex flex-col items-center text-center space-y-8">
+      
+      <!-- Badges Stack -->
+      <div class="flex flex-wrap justify-center gap-3 animate-fade-in">
+        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+          <i class="fa-solid fa-shield-halved ml-1.5"></i> امنیت بالا (کاملاً آفلاین)
+        </span>
+        <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+          <i class="fa-solid fa-microchip-ai ml-1.5"></i> هوش مصنوعی محلی
+        </span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="text-4xl md:text-6xl font-black leading-tight max-w-4xl">
+        <span class="bg-gradient-to-r from-white via-slate-100 to-slate-200 bg-clip-text text-transparent">پروپوزال فنی، اجرایی و مالی</span>
+        <span class="block mt-4 text-2xl md:text-3xl font-bold bg-gradient-to-l from-sky-400 via-indigo-300 to-sky-300 bg-clip-text text-transparent leading-relaxed">
+          سامانه جامع مانیتورینگ و ارزیابی چندوجهی مکالمات پشتیبانی (کاملاً آفلاین)
+        </span>
+      </h1>
+
+      <p class="text-slate-400 text-base md:text-lg max-w-3xl leading-relaxed">
+        تحول کیفی در ارتباط با مشتریان از طریق تحلیل خودکار لحن، احساسات و صحت‌سنجی هوشمند متنیِ مکالمات اپراتورها بدون نیاز به اینترنت و خروج داده‌ها از سازمان.
+      </p>
+
+      <!-- Proposal Metadata Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl pt-6">
+        <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 text-right hover:border-sky-500/30 transition-all backdrop-blur-sm print-card">
+          <span class="text-xs text-slate-500 block mb-1">آماده شده برای</span>
+          <span class="text-sm font-bold text-slate-200 print-text-dark">کارفرمای محترم پروژه</span>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 text-right hover:border-sky-500/30 transition-all backdrop-blur-sm print-card">
+          <span class="text-xs text-slate-500 block mb-1">نسخه سند</span>
+          <span class="text-sm font-bold text-slate-200 print-text-dark">نسخه ۱.۰ (نهایی)</span>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 text-right hover:border-sky-500/30 transition-all backdrop-blur-sm print-card">
+          <span class="text-xs text-slate-500 block mb-1">تاریخ ارائه</span>
+          <span class="text-sm font-bold text-slate-200 print-text-dark">تیر ماه ۱۴۰۵</span>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 text-right hover:border-sky-500/30 transition-all backdrop-blur-sm print-card">
+          <span class="text-xs text-slate-500 block mb-1">مدت زمان اجرا</span>
+          <span class="text-sm font-bold text-slate-200 print-text-dark">۲ الی ۳ ماه کاری</span>
+        </div>
+      </div>
+
+      <!-- Down Arrow (Interactive Indicator) -->
+      <div class="pt-8 animate-bounce no-print">
+        <a href="#summary" class="w-10 h-10 rounded-full border border-slate-800 hover:border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-all bg-slate-900/40">
+          <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EXECUTIVE SUMMARY -->
+    <section id="summary" class="scroll-mt-24">
+      <div class="bg-white text-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl shadow-sky-950/10 border border-slate-100 hover:shadow-sky-950/20 transition-all duration-500 print-card">
+        
+        <!-- Header badge & title -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
+            <i class="fa-solid fa-quote-right text-base"></i>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">چکیده و بیان مسئله</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <!-- Text Content -->
+          <div class="md:col-span-7 space-y-6">
+            <p class="text-slate-600 text-lg leading-relaxed text-justify">
+              ارتقای کیفیت پاسخگویی اپراتورهای پشتیبانی نیازمند نظارت دقیق، هوشمند و به دور از خطاهای انسانی است. این پروژه با هدف توسعه یک سیستم نرم‌افزاری کاملاً درون‌سازمانی <span class="font-bold text-sky-600">(On-Premise)</span> طراحی شده است تا با دریافت فایل‌های صوتی مکالمات، آن‌ها را از دو بعد کاملاً مجزا اما مکمل یعنی <span class="font-bold text-slate-900">«آکوستیک و لحن صدا»</span> و <span class="font-bold text-slate-900">«محتوای متنی و منطق پاسخ»</span> مورد ارزیابی قرار دهد و نتایج را در یک داشبورد متمرکز مدیریتی به نمایش بگذارد.
+            </p>
+            <div class="border-r-4 border-sky-500 pr-4 py-1 space-y-2">
+              <span class="text-sm font-semibold text-slate-500 block">مزیت کلیدی سیستم:</span>
+              <p class="text-sm font-medium text-slate-700">
+                عدم اتکا به سرویس‌های ابری خارجی یا داخلی، حفظ کامل محرمانگی اطلاعات مشتریان و قابلیت شخصی‌سازی سناریوهای ارزیابی متناسب با استانداردهای کسب‌وکار.
+              </p>
+            </div>
+          </div>
+
+          <!-- Creative Visual Simulation -->
+          <div class="md:col-span-5 bg-slate-950 border border-slate-800 p-6 rounded-2xl relative shadow-inner overflow-hidden animate-float">
+            <!-- Background grids inside visualizer -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#33415510_1px,transparent_1px),linear-gradient(to_bottom,#33415510_1px,transparent_1px)] bg-[size:1rem_1rem]"></div>
+            
+            <div class="relative z-10 space-y-5">
+              <!-- Visual Title -->
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <span class="text-xs text-sky-400 font-mono"><i class="fa-solid fa-circle-dot text-rose-500 animate-pulse ml-1.5"></i>ANALYZING_STREAM</span>
+                <span class="text-[10px] text-slate-500 font-mono">OFFLINE_MODE</span>
+              </div>
+
+              <!-- Animated Waveform -->
+              <div class="space-y-2">
+                <span class="text-xs text-slate-400">۱. تحلیل بعد صوتی (Acoustic Spectrum):</span>
+                <div class="flex justify-between items-end h-16 px-4 bg-slate-900/60 rounded-xl border border-slate-800/50">
+                  <div class="w-1.5 bg-sky-50 rounded-full wave-bar" style="height: 40%"></div>
+                  <div class="w-1.5 bg-sky-400 rounded-full wave-bar" style="height: 70%"></div>
+                  <div class="w-1.5 bg-indigo-50 rounded-full wave-bar" style="height: 50%"></div>
+                  <div class="w-1.5 bg-indigo-400 rounded-full wave-bar" style="height: 85%"></div>
+                  <div class="w-1.5 bg-sky-50 rounded-full wave-bar" style="height: 30%"></div>
+                  <div class="w-1.5 bg-sky-400 rounded-full wave-bar" style="height: 60%"></div>
+                  <div class="w-1.5 bg-indigo-50 rounded-full wave-bar" style="height: 95%"></div>
+                  <div class="w-1.5 bg-indigo-400 rounded-full wave-bar" style="height: 45%"></div>
+                </div>
+              </div>
+
+              <!-- Content Inference Status -->
+              <div class="space-y-2">
+                <span class="text-xs text-slate-400">۲. استنتاج منطق متن (Semantic Validation):</span>
+                <div class="bg-slate-900/60 border border-slate-800/50 rounded-xl p-3 text-right text-xs space-y-2 font-mono">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-emerald-400"><i class="fa-solid fa-check ml-1"></i>رعایت پروتکل</span>
+                    <span class="text-sky-300">امتیاز: ۹۲٪</span>
+                  </div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-amber-400"><i class="fa-solid fa-circle-exclamation ml-1"></i>تشخیص احساس</span>
+                    <span class="text-amber-300">لحن: استرس خفیف</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE & TECHNICAL STRUCTURE -->
+    <section id="architecture" class="scroll-mt-24 space-y-8">
+      
+      <!-- Section Header -->
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold text-white">معماری و ساختار فنی سیستم</h2>
+        <p class="text-slate-400 text-sm md:text-base">
+          سیستم از سه لایه اصلی جهت پردازش صوت، تحلیل معنایی متن و نمایش داشبورد نهایی استفاده می‌کند.
+        </p>
+      </div>
+
+      <!-- Core 3 elegant cards grid -->
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1: Acoustic Layer -->
+        <div class="group bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between print-card">
+          <div class="space-y-4">
+            <!-- Icon Frame -->
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-waveform-lines text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">لایه پردازش آکوستیک</h3>
+            <span class="inline-flex items-center text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md">FastAPI & SER</span>
+            <p class="text-slate-600 text-sm leading-relaxed text-justify pt-2">
+              صدای خام مکالمه دریافت شده و مدل‌های تخصصی تشخیص احساسات گفتار، فرکانس‌ها و لحن کاربر و پشتیبان را به صورت مجزا بررسی کرده و یک نمره کیفی به ویژگی‌های احساسی صدا اختصاص می‌دهند.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 pt-4 flex justify-between items-center text-xs text-slate-400">
+            <span>تکنولوژی پردازش سیگنال صوتی</span>
+            <i class="fa-solid fa-angle-left text-slate-300 group-hover:-translate-x-1 transition-transform"></i>
+          </div>
+        </div>
+
+        <!-- Card 2: LangChain & Ollama Layer -->
+        <div class="group bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between print-card">
+          <div class="space-y-4">
+            <!-- Icon Frame -->
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-diagram-project text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">لایه استنتاج چندعامله متنی</h3>
+            <span class="inline-flex items-center text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">LangChain & Ollama</span>
+            <p class="text-slate-600 text-sm leading-relaxed text-justify pt-2">
+              متن ساختاریافته مکالمه وارد یک شبکه چندعامله مبتنی بر لنگچین می‌شود. ایجنت‌های تخصصی متصل به مدل‌های زبانی محلی، متن را از منظرهای صحت پاسخ، جامعیت و رعایت دستورالعمل‌ها ارزیابی می‌کنند.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 pt-4 flex justify-between items-center text-xs text-slate-400">
+            <span>هوش مصنوعی زبانی محلی</span>
+            <i class="fa-solid fa-angle-left text-slate-300 group-hover:-translate-x-1 transition-transform"></i>
+          </div>
+        </div>
+
+        <!-- Card 3: UI Dashboard Layer -->
+        <div class="group bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between print-card">
+          <div class="space-y-4">
+            <!-- Icon Frame -->
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-chart-line-up text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">لایه کاربری و تجمیع نتایج</h3>
+            <span class="inline-flex items-center text-xs font-semibold text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded-md">داشبورد مدیریتی</span>
+            <p class="text-slate-600 text-sm leading-relaxed text-justify pt-2">
+              تمامی داده‌های استخراج شده تجمیع شده و در یک رابط کاربری تحت وب شامل لیست اپراتورها و کیفیت پاسخگویی آن‌ها نمایش داده می‌شود. مدیران به ابزارهای تحلیل روند و مقایسه کارایی دسترسی دارند.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 pt-4 flex justify-between items-center text-xs text-slate-400">
+            <span>سامانه داشبورد وب تعاملی</span>
+            <i class="fa-solid fa-angle-left text-slate-300 group-hover:-translate-x-1 transition-transform"></i>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECT PHASES & TIMELINE -->
+    <section id="timeline" class="scroll-mt-24 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold text-white">فازهای اجرایی و زمانبندی</h2>
+        <p class="text-slate-400 text-sm md:text-base">
+          برنامه زمانبندی تفصیلی پروژه در طول ۲ الی ۳ ماه با نقاط عطف مشخص و ساختار یافته.
+        </p>
+      </div>
+
+      <!-- Vertical Timeline Component -->
+      <div class="relative max-w-4xl mx-auto py-8">
+        
+        <!-- Vertical Glowing Line (Desktop Only) -->
+        <div class="absolute right-1/2 translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-500 via-indigo-500 to-transparent hidden md:block print-border"></div>
+
+        <div class="space-y-12 relative">
+          
+          <!-- Phase 1 -->
+          <div class="flex flex-col md:flex-row items-center md:justify-between group">
+            <!-- Left Card Spacer (Desktop) -->
+            <div class="w-full md:w-[45%] hidden md:block"></div>
+            
+            <!-- Timeline Center Node -->
+            <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-sky-400 flex items-center justify-center shadow-lg shadow-sky-500/20 z-10 transition-transform group-hover:scale-110 no-print">
+              <span class="text-xs font-bold text-sky-400">۱</span>
+            </div>
+
+            <!-- Content Card (Phase details) -->
+            <div class="w-full md:w-[45%] bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:shadow-2xl transition-all duration-300 print-card">
+              <div class="flex justify-between items-start gap-4 mb-2">
+                <span class="text-xs font-bold bg-sky-50 text-sky-600 px-3 py-1 rounded-full whitespace-nowrap">مدت: ۳ هفته</span>
+                <h3 class="text-base font-bold text-slate-950">فاز اول: موتور صوتی</h3>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed text-right mt-3">
+                برنامه‌نویسی موتور تشخیص لحن صوتی و یکپارچه‌سازی مدل‌های ارزیابی احساسات (SER). در این مرحله فرکانس‌های ورودی و تغییرات تن صدا جداسازی خواهند شد.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="flex flex-col md:flex-row-reverse items-center md:justify-between group">
+            <!-- Left Card Spacer (Desktop) -->
+            <div class="w-full md:w-[45%] hidden md:block"></div>
+            
+            <!-- Timeline Center Node -->
+            <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-indigo-400 flex items-center justify-center shadow-lg shadow-indigo-500/20 z-10 transition-transform group-hover:scale-110 no-print">
+              <span class="text-xs font-bold text-indigo-400">۲</span>
+            </div>
+
+            <!-- Content Card -->
+            <div class="w-full md:w-[45%] bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:shadow-2xl transition-all duration-300 print-card">
+              <div class="flex justify-between items-start gap-4 mb-2">
+                <span class="text-xs font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full whitespace-nowrap">مدت: ۴ هفته</span>
+                <h3 class="text-base font-bold text-slate-950">فاز دوم: هوش متنی</h3>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed text-right mt-3">
+                توسعه ساختار ایجنتیک، جریان کاری در LangChain و اتصال به مدل‌های Ollama برای ارزیابی عمیق متنی بر اساس راهنماها و استانداردهای داخلی سازمان.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="flex flex-col md:flex-row items-center md:justify-between group">
+            <!-- Left Card Spacer (Desktop) -->
+            <div class="w-full md:w-[45%] hidden md:block"></div>
+            
+            <!-- Timeline Center Node -->
+            <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/20 z-10 transition-transform group-hover:scale-110 no-print">
+              <span class="text-xs font-bold text-cyan-400">۳</span>
+            </div>
+
+            <!-- Content Card -->
+            <div class="w-full md:w-[45%] bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:shadow-2xl transition-all duration-300 print-card">
+              <div class="flex justify-between items-start gap-4 mb-2">
+                <span class="text-xs font-bold bg-cyan-50 text-cyan-600 px-3 py-1 rounded-full whitespace-nowrap">مدت: ۳ هفته</span>
+                <h3 class="text-base font-bold text-slate-950">فاز سوم: داشبورد و بک‌اند</h3>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed text-right mt-3">
+                توسعه بک‌اند (FastAPI) و داشبورد فرانت‌اند جهت نمایش لیست اپراتورها و نتایج ارزیابی صوتی و متنی به صورت نموداری و قابل پیگیری.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="flex flex-col md:flex-row-reverse items-center md:justify-between group">
+            <!-- Left Card Spacer (Desktop) -->
+            <div class="w-full md:w-[45%] hidden md:block"></div>
+            
+            <!-- Timeline Center Node -->
+            <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 z-10 transition-transform group-hover:scale-110 no-print">
+              <span class="text-xs font-bold text-emerald-400">۴</span>
+            </div>
+
+            <!-- Content Card -->
+            <div class="w-full md:w-[45%] bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100 hover:shadow-2xl transition-all duration-300 print-card">
+              <div class="flex justify-between items-start gap-4 mb-2">
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full whitespace-nowrap">مدت: ۲ هفته</span>
+                <h3 class="text-base font-bold text-slate-950">فاز چهارم: استقرار آفلاین</h3>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed text-right mt-3">
+                استقرار، نصب سیستم به صورت کاملاً آفلاین روی سرور محلی کارفرما، تست‌های بار نهایی، آموزش پرسنل مدیریتی و تحویل نهایی سامانه.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FINANCIAL ESTIMATION & INFRASTRUCTURE -->
+    <section id="pricing" class="scroll-mt-24 space-y-12">
+      
+      <!-- Section Header -->
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold text-white">برآورد مالی و تجهیزات</h2>
+        <p class="text-slate-400 text-sm md:text-base">
+          تعهد ما ارائه بالاترین کیفیت ممکن با معقول‌ترین ساختار سرمایه‌گذاری برای سازمان است.
+        </p>
+      </div>
+
+      <!-- Bold Premium Pricing/Financial Card -->
+      <div class="max-w-3xl mx-auto relative group">
+        <!-- Golden Ambient Glow behind card -->
+        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amber-500 via-orange-400 to-indigo-600 opacity-30 blur-xl group-hover:opacity-40 transition-opacity duration-500 -z-10 print-glow-bg"></div>
+        
+        <!-- Card Core -->
+        <div class="bg-white text-slate-800 rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/60 transition-all duration-300 relative print-card">
+          
+          <!-- Card Glowing Header Badge (Visual Tag) -->
+          <div class="bg-gradient-to-l from-slate-900 to-[#0e1832] text-white px-8 py-6 flex items-center justify-between border-b border-slate-800/10 print-bg-dark">
+            <div class="space-y-1">
+              <span class="text-amber-400 text-xs font-bold tracking-wider uppercase"><i class="fa-solid fa-sparkles ml-1"></i>پیشنهاد ویژه توسعه فناوری</span>
+              <h3 class="text-xl font-bold">هزینه توسعه و پیاده‌سازی کامل سیستم</h3>
+            </div>
+            <div class="hidden sm:block">
+              <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold">پشتیبانی رایگان ۱ ساله</span>
+            </div>
+          </div>
+
+          <!-- Card Content Body -->
+          <div class="p-8 md:p-10 space-y-8">
+            
+            <!-- Pricing Representation -->
+            <div class="flex flex-col items-center justify-center py-6 border-b border-slate-100 gap-4">
+              <span class="text-slate-500 text-sm font-medium">سرمایه‌گذاری نهایی طرح:</span>
+              <div class="flex items-baseline gap-2 bg-slate-50 hover:bg-slate-100/50 px-8 py-4 rounded-2xl border border-slate-100 transition-colors">
+                <span class="text-4xl md:text-5xl font-black text-slate-950 font-mono tracking-tight">۲۷۰,۰۰۰,۰۰۰</span>
+                <span class="text-lg font-bold text-slate-700">تومان</span>
+              </div>
+            </div>
+
+            <!-- Details Table / Items Checklist -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-bold text-slate-900 border-r-2 border-sky-500 pr-2">موارد مشمول در این برآورد:</h4>
+              <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>موتور تحلیل لحن و ویژگی‌های صوتی</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>یکپارچه‌سازی و ایجنت‌های محلی متنی</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>بک‌اند پرسرعت و پایگاه‌داده محلی</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>داشبورد وب مدیریت و تحلیل گزارشات</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>نصب و استقرار آفلاین در بستر کارفرما</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                  <span>سند راهنما و آموزش فنی پرسنل</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Schedule (Corporate addition) -->
+            <div class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+              <h4 class="text-sm font-bold text-slate-900">مراحل پرداخت مالی (پيشنهادی):</h4>
+              <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="space-y-1">
+                  <span class="text-xs text-slate-400 block">شروع پروژه (پیش‌پرداخت)</span>
+                  <span class="text-sm font-bold text-slate-800">۴۰٪ مبلغ کل</span>
+                </div>
+                <div class="border-r border-slate-200 space-y-1">
+                  <span class="text-xs text-slate-400 block">تحویل نسخه‌ی میانی صوتی و متنی</span>
+                  <span class="text-sm font-bold text-slate-800">۳۰٪ مبلغ کل</span>
+                </div>
+                <div class="border-r border-slate-200 space-y-1">
+                  <span class="text-xs text-slate-400 block">نصب محلی و تحویل نهایی</span>
+                  <span class="text-sm font-bold text-slate-800">۳۰٪ مبلغ کل</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footnotes & Conditions -->
+            <div class="pt-6 border-t border-slate-100 space-y-3">
+              <div class="flex items-start gap-2.5 text-xs text-slate-500 leading-relaxed">
+                <i class="fa-solid fa-asterisk text-amber-500 mt-1"></i>
+                <span>این برآورد بدون احتساب ماژول تبدیل صوت به متن (STT) لحاظ شده است. در صورت نیاز به افزودن موتور تبدیل صوت به متن محلی فارسی، هزینه‌ به صورت جداگانه برآورد خواهد شد.</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-xs text-slate-500 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-sky-500 mt-1"></i>
+                <span>با توجه به امکان نصب سامانه روی سیستم‌های توانمند موجود در شرکت، پروژه فاقد هزینه‌های جانبی سنگین سخت‌افزاری است و روی تجهیزات فعلی مستقر خواهد شد.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Project Status Check / Signature Segment -->
+  <section class="max-w-6xl mx-auto px-4 pb-20 no-print">
+    <div class="bg-slate-900/60 border border-slate-800/80 rounded-3xl p-8 text-center space-y-6 max-w-3xl mx-auto">
+      <h3 class="text-lg font-bold text-white">تأیید و موافقت با پروپوزال</h3>
+      <p class="text-slate-400 text-sm max-w-lg mx-auto">
+        در صورت موافقت با ساختار فنی و برآورد مالی ارائه شده، جهت هماهنگی جلسه نهایی و عقد قرارداد بر روی کلید زیر کلیک نمایید.
+      </p>
+      
+      <!-- Interactive Call to Action buttons -->
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="mailto:info@example.com?subject=تایید%20پروپوزال%20سامانه%20ارزیابی%20مکالمات" class="bg-sky-500 hover:bg-sky-600 text-white font-medium text-sm px-6 py-3 rounded-xl transition-all shadow-lg shadow-sky-500/20 active:scale-95 flex items-center gap-2">
+          <i class="fa-solid fa-envelope"></i>
+          <span>ارسال تاییدیه اولیه ایمیلی</span>
+        </a>
+        <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm px-6 py-3 rounded-xl transition-all border border-slate-700 active:scale-95 flex items-center gap-2">
+          <i class="fa-solid fa-download"></i>
+          <span>دانلود فایل پروپوزال (PDF)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#080f22] border-t border-slate-900 py-8 text-center text-slate-500 text-xs mt-12 print-border">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>طراحی و توسعه پروپوزال: دپارتمان هوش مصنوعی و راه‌حل‌های سازمانی | کلیه حقوق مادی و معنوی محفوظ است.</p>
+      <div class="flex gap-4">
+        <span class="hover:text-slate-400 transition-colors">تلفن پشتیبانی: [درج شماره تماس]</span>
+        <span>•</span>
+        <span class="hover:text-slate-400 transition-colors">نشانی اینترنتی: [آدرس وب‌سایت]</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
